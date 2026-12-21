@@ -623,6 +623,55 @@
     .taeil-swap{animation:none !important;}
   }
 </style>
+<style id="hd-sharp">
+/* 2026-12-21 PC 모니터 고선명·고대비 보정 */
+:root {
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-2: #F2EEE5;
+  --surface-3: #E5DDCD;
+  --ink: #101A2C;
+  --muted: #3B475B;
+  --faint: #4C586C;
+  --line: #D3C8B4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #090E1B;
+    --surface: #101827;
+    --surface-2: #18233A;
+    --surface-3: #24334C;
+    --ink: #F3F6FB;
+    --muted: #C0CADB;
+    --faint: #9CA9BD;
+    --line: #33445F;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #090E1B;
+  --surface: #101827;
+  --surface-2: #18233A;
+  --surface-3: #24334C;
+  --ink: #F3F6FB;
+  --muted: #C0CADB;
+  --faint: #9CA9BD;
+  --line: #33445F;
+}
+@media (min-width: 1024px) {
+  :root, :root[data-theme="dark"] { --shadow: none; --shadow-hero: none; }
+  body { font-size: 17px; font-weight: 460; line-height: 1.5; }
+  .wrap { max-width: 980px; }
+  .today-date { font-size: 14.5px; }
+  .tab { font-size: 15.5px; }
+  .card-p { font-size: 16px; font-weight: 500; }
+  .note, .sub-tip, .lucky-time, .score-desc, .report-sub-line, .dm-desc { font-size: 15px; }
+  .lt-label, .p-label, .p-read, .p-unknown, .saju-meta, .hero-ganzhi, .lb-label, .eb-pct, .radar-cap, .rd-lbl, .radar-score, .src-state, .gt-num span, .gt-desc, .rec-chip, .cal-legend, .ts-desc, .foot-note, .tr-sub, .dr-v .tag { font-size: 14px; }
+  .gt-name, .gt-grade, .ts-cnt .sym, .rd-val, .flow-char span { font-size: 13.5px; }
+  .rec-hint, .rec-g, .ts-rec-k, .cal-week span, .fp-metrics { font-size: 14px; }
+  .card, .radar-box, .src-tile, .lucky-tile, .pillar, .flow-char, .grid-tile { box-shadow: none; }
+  .card, .src-tile, .canvas-wrap { border-color: var(--line); }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
