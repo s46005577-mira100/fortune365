@@ -850,6 +850,102 @@
     .ich-adv-v{font-size:15.5px;}
     .ich-hero-name{font-size:32px;}
   }
+
+  /* ---- easy I Ching glossary (collapsed details) ---- */
+  .ich-gloss{padding:0 16px;}
+  .ich-gloss-sum{list-style:none;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:54px;cursor:pointer;}
+  .ich-gloss-sum::-webkit-details-marker{display:none;}
+  .ich-gloss-title{font-size:16.5px;font-weight:800;letter-spacing:-.015em;line-height:1.3;}
+  .ich-gloss-hint{font-size:13px;font-weight:700;color:var(--muted);line-height:1.3;}
+  .ich-gloss-sum .rec-chev{margin-left:auto;color:var(--muted);}
+  .ich-gloss[open] .rec-chev{transform:rotate(225deg);margin-top:3px;}
+  .ich-gloss-body{padding:2px 0 14px;border-top:1px solid var(--line);animation:fadeIn .2s ease-out;}
+  .ich-gloss-list{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;}
+  .ich-gloss-row{background:var(--surface-2);border-radius:13px;padding:9px 12px;min-width:0;}
+  .ich-gloss-row dt{font-size:14px;font-weight:900;color:var(--gold-deep);line-height:1.4;word-break:keep-all;}
+  .ich-gloss-row dd{margin:2px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+  .ich-gloss-note{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55;word-break:keep-all;}
+  @media (min-width:640px){ .ich-gloss-list{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:360px){ .ich-gloss{padding:0 13px;} .ich-gloss-hint{display:none;} }
+
+  /* ---- five-element rhythm (상생·상극 도식) ---- */
+  .ich-rhythm-lead{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.6;word-break:keep-all;}
+  .ich-wux-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .ich-wux-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .15s ease-out,border-color .15s ease-out,transform .12s ease-out;}
+  .ich-wux-chip:active{transform:scale(.97);}
+  .ich-wux-chip.active{background:var(--navy);border-color:var(--navy);color:var(--on-navy);}
+  .ich-wux-sw{width:20px;height:0;border-top:3px solid var(--gold-deep);border-radius:3px;flex:none;position:relative;}
+  .ich-wux-sw.sw-saeng::after{content:"";position:absolute;right:-2px;top:-5px;border-left:6px solid var(--gold-deep);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;}
+  .ich-wux-sw.sw-geuk{border-top:3px dotted var(--navy);}
+  .ich-wux-chip.active .ich-wux-sw.sw-saeng{border-top-color:var(--on-navy);}
+  .ich-wux-chip.active .ich-wux-sw.sw-saeng::after{border-left-color:var(--on-navy);}
+  .ich-wux-chip.active .ich-wux-sw.sw-geuk{border-top-color:var(--on-navy);}
+  .ich-wux-svgwrap{max-width:400px;margin:0 auto;}
+  .ich-wux-svgwrap svg{display:block;width:100%;height:auto;overflow:visible;}
+  .wux-arc{fill:none;stroke:var(--gold-deep);stroke-width:2.8;stroke-linecap:round;transition:opacity .2s ease-out;}
+  .wux-star{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:4.5 5.5;transition:opacity .2s ease-out;}
+  .wux-arr-saeng{fill:var(--gold-deep);}
+  .wux-arr-geuk{fill:var(--navy);}
+  .ich-wux-svg[data-view="saeng"] .wux-star{opacity:.15;}
+  .ich-wux-svg[data-view="geuk"] .wux-arc{opacity:.15;}
+  .ich-wux-svg.has-sel .wux-arc:not(.rel),.ich-wux-svg.has-sel .wux-star:not(.rel){opacity:.17;}
+  .wux-node{cursor:pointer;outline:none;}
+  .wux-node .wux-hit{fill:transparent;}
+  .wux-node .wux-halo{fill:none;stroke:var(--gold-deep);stroke-width:2.4;opacity:0;transition:opacity .18s ease-out;}
+  .wux-node .wux-node-bg{fill:var(--surface-2);stroke-width:2.2;transition:stroke-width .15s ease-out;}
+  .wux-node .wux-node-ko{font-size:19px;font-weight:900;text-anchor:middle;pointer-events:none;}
+  .wux-node .wux-node-hanja{font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none;}
+  .wux-node[data-el="wood"] .wux-node-bg{stroke:var(--el-wood);}
+  .wux-node[data-el="wood"] .wux-node-ko,.wux-node[data-el="wood"] .wux-node-hanja{fill:var(--el-wood);}
+  .wux-node[data-el="fire"] .wux-node-bg{stroke:var(--el-fire);}
+  .wux-node[data-el="fire"] .wux-node-ko,.wux-node[data-el="fire"] .wux-node-hanja{fill:var(--el-fire);}
+  .wux-node[data-el="earth"] .wux-node-bg{stroke:var(--el-earth);}
+  .wux-node[data-el="earth"] .wux-node-ko,.wux-node[data-el="earth"] .wux-node-hanja{fill:var(--el-earth);}
+  .wux-node[data-el="metal"] .wux-node-bg{stroke:var(--el-metal);}
+  .wux-node[data-el="metal"] .wux-node-ko,.wux-node[data-el="metal"] .wux-node-hanja{fill:var(--el-metal);}
+  .wux-node[data-el="water"] .wux-node-bg{stroke:var(--el-water);}
+  .wux-node[data-el="water"] .wux-node-ko,.wux-node[data-el="water"] .wux-node-hanja{fill:var(--el-water);}
+  .wux-node.sel .wux-node-bg{stroke-width:3.8;}
+  .wux-node.sel .wux-halo{opacity:1;}
+  .wux-node:hover .wux-node-bg,.wux-node:focus-visible .wux-node-bg{stroke-width:3.4;}
+  .wux-node:focus-visible .wux-halo{opacity:1;stroke:var(--focus);}
+  .ich-wux-svg.has-sel .wux-node:not(.sel){opacity:.55;}
+  .wux-center-bg{fill:var(--surface);stroke:var(--line);stroke-width:1.5;}
+  .wux-center-t1,.wux-center-t2{text-anchor:middle;font-size:13px;font-weight:800;fill:var(--muted);pointer-events:none;}
+  .ich-wux-detail{max-width:560px;margin:8px auto 0;padding:10px 12px;border-radius:14px;background:var(--surface-2);min-width:0;}
+  .ich-wux-d-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;}
+  .ich-wux-d-stage{font-size:13px;font-weight:800;color:var(--muted);}
+  .ich-wux-d-tune-tag{font-size:12.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .ich-wux-d-text{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.58;word-break:keep-all;}
+  .ich-wux-d-tune{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.58;word-break:keep-all;}
+  .ich-wux-d-tune b{color:var(--gold-deep);font-weight:900;}
+  .ich-wux-d-hint{margin:0;font-size:14px;font-weight:600;color:var(--muted);line-height:1.58;word-break:keep-all;}
+  .ich-rhythm-badges{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;}
+  @media (min-width:720px){ .ich-rhythm-badges{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  .ich-rb{display:flex;align-items:flex-start;gap:9px;background:var(--surface-2);border-radius:14px;padding:10px 12px;min-width:0;}
+  .ich-rb-ico{font-size:21px;line-height:1.2;flex:none;}
+  .ich-rb-txt{min-width:0;display:flex;flex-direction:column;}
+  .ich-rb-name{font-size:14.5px;font-weight:900;color:var(--ink);line-height:1.4;letter-spacing:-.01em;}
+  .ich-rb-name small{font-size:12.5px;font-weight:800;color:var(--gold-deep);margin-left:5px;}
+  .ich-rb-sub{margin-top:1px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all;}
+  .ich-el-card .ich-trig-head{flex-wrap:wrap;gap:6px 9px;}
+  .ich-el-stage{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
+  .ich-el-line{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.58;word-break:keep-all;}
+  .ich-el-card .ich-trig-rows{grid-template-columns:minmax(0,1fr);gap:1px;margin-top:8px;}
+  .ich-el-card .ich-trig-rows dt{margin-top:6px;}
+  .ich-el-card .ich-trig-rows dd{line-height:1.58;}
+  .ich-el-card.sel{box-shadow:inset 0 0 0 2px var(--gold);}
+  .ich-wux-insight{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--gold-soft);border:1.5px solid var(--gold-line);}
+  .ich-wux-in-t{display:block;font-size:14.5px;font-weight:900;color:var(--gold-deep);line-height:1.45;word-break:keep-all;}
+  .ich-wux-insight p{margin:5px 0 0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.6;word-break:keep-all;}
+  @media (min-width:1024px){
+    .ich-rhythm-lead,.ich-wux-d-text,.ich-el-line,.ich-wux-insight p,.ich-wux-d-hint{font-size:15px;}
+    .ich-wux-d-tune,.ich-rb-sub{font-size:14px;}
+    .ich-gloss-row dt{font-size:15px;}
+    .ich-gloss-row dd{font-size:15.5px;}
+    .ich-wux-chip{font-size:14.5px;}
+    .ich-gloss-title{font-size:18px;}
+  }
 </style>
 </head>
 <body>
@@ -1220,6 +1316,26 @@
         <div class="ich-result hidden" id="ichResult"></div>
       </div>
 
+      <!-- ②-b 쉬운 주역 용어 풀이 (접힘) -->
+      <details class="card ich-gloss" id="ichGloss">
+        <summary class="ich-gloss-sum">
+          <span class="ich-gloss-title" data-i18n="ichGlossTitle">쉬운 주역 용어 풀이</span>
+          <span class="ich-gloss-hint" data-i18n="ichGlossHint">본괘·지괘·변효 한눈에</span>
+          <span class="rec-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="ich-gloss-body">
+          <dl class="ich-gloss-list">
+            <div class="ich-gloss-row"><dt data-i18n="ichGlBen">본괘(本卦)</dt><dd data-i18n="ichGlBenD">동전을 던져 처음 나온 괘 — 지금 내 상황을 비추는 거울이에요.</dd></div>
+            <div class="ich-gloss-row"><dt data-i18n="ichGlJi">지괘(之卦)</dt><dd data-i18n="ichGlJiD">변하는 선(변효)을 뒤집어 만든 두 번째 괘 — 앞으로 흘러갈 방향이에요.</dd></div>
+            <div class="ich-gloss-row"><dt data-i18n="ichGlMove">변효(變爻)</dt><dd data-i18n="ichGlMoveD">합이 6(노음)이나 9(노양)으로 나와 뒤집히는 선 — 상황이 바뀌는 핵심 포인트예요.</dd></div>
+            <div class="ich-gloss-row"><dt data-i18n="ichGlNum">노음(6) · 소양(7) · 소음(8) · 노양(9)</dt><dd data-i18n="ichGlNumD">동전 3개 합계(앞=3, 뒤=2)예요. 6과 9는 끝까지 차서 다음 모습으로 바뀌는 강한 기운, 7과 8은 유지되는 안정 기운이에요.</dd></div>
+            <div class="ich-gloss-row"><dt data-i18n="ichGlTrigram">상괘 · 하괘</dt><dd data-i18n="ichGlTrigramD">6개 선을 위 3개(바깥·환경)와 아래 3개(안쪽·마음)로 나눈 조각이에요.</dd></div>
+            <div class="ich-gloss-row"><dt data-i18n="ichGlCode">이진 코드 (하효→상효)</dt><dd data-i18n="ichGlCodeD">끊어진 선(음)=0, 이어진 선(양)=1로 맨 아래부터 적은 숫자 암호예요.</dd></div>
+          </dl>
+          <p class="ich-gloss-note" data-i18n="ichGlossNote">결과 카드에서 본괘·지괘·변효 배지가 보이면 이 뜻 그대로 읽으면 돼요.</p>
+        </div>
+      </details>
+
       <!-- 최근 기록 -->
       <div class="card" id="ichLogCard">
         <div class="card-head">
@@ -1244,10 +1360,26 @@
           <span class="rec-chev" aria-hidden="true"></span>
         </button>
         <div class="ich-guide hidden" id="ichGuideBody">
-          <h3 class="ich-sub-h" data-i18n="ichTrigramTitle">팔괘 8괘</h3>
-          <div class="ich-trig-list" id="ichTrigramList"></div>
+          <h3 class="ich-sub-h" data-i18n="ichRhythmTitle">오행 5단계 변화 리듬 (생장·중재·통일)</h3>
+          <p class="ich-rhythm-lead" data-i18n="ichRhythmLead">목·화·토·금·수가 돌고 도는 다섯 단계를 ‘분열·확장 → 중재·전환 → 수렴·통일’ 세 박자로 나누어 보세요.</p>
+          <div class="ich-wux" id="ichWux">
+            <div class="ich-wux-chips" id="ichWuxChips" role="group" aria-label="오행 흐름 보기" data-i18n-aria="ichWuxChipsAria">
+              <button type="button" class="ich-wux-chip" data-wux-view="all" aria-pressed="true"><span data-i18n="ichWuxAll">전체 보기</span></button>
+              <button type="button" class="ich-wux-chip" data-wux-view="saeng" aria-pressed="false"><span class="ich-wux-sw sw-saeng" aria-hidden="true"></span><span data-i18n="ichWuxSaeng">상생 · 밀어 줌</span></button>
+              <button type="button" class="ich-wux-chip" data-wux-view="geuk" aria-pressed="false"><span class="ich-wux-sw sw-geuk" aria-hidden="true"></span><span data-i18n="ichWuxGeuk">상극 · 조율함</span></button>
+            </div>
+            <div class="ich-wux-svgwrap" id="ichWuxSvg"></div>
+            <div class="ich-wux-detail" id="ichWuxDetail" aria-live="polite"></div>
+            <div class="ich-rhythm-badges" id="ichRhythmBadges"></div>
+          </div>
           <h3 class="ich-sub-h ich-gap" data-i18n="ichElemTitle">오행 생활 매핑</h3>
           <div class="ich-elem-list" id="ichElemList"></div>
+          <div class="ich-wux-insight" role="note">
+            <b class="ich-wux-in-t" data-i18n="ichWuxInsightTitle">상극(相克)은 나쁜 게 아니라 방향을 바로잡는 조율이에요</b>
+            <p data-i18n="ichWuxInsight">서로 밀어 주기만 하면 과열되니, 눌러 주고 식혀 주며 균형을 맞춥니다. 어려운 일이 와도 ‘기운이 식어 방향을 다시 잡는 때’로 읽어 보세요.</p>
+          </div>
+          <h3 class="ich-sub-h ich-gap" data-i18n="ichTrigramTitle">팔괘 8괘</h3>
+          <div class="ich-trig-list" id="ichTrigramList"></div>
           <p class="ich-guide-note" data-i18n="ichGuideNote">팔괘와 오행은 고전 주역의 상징 체계를 생활 속 선택과 분위기 전환에 활용하도록 풀어낸 참고 가이드입니다. 의료·진단 목적이 아닙니다.</p>
         </div>
       </div>
@@ -3405,6 +3537,38 @@ ko: {
   ichElemTitle: '오행 생활 매핑',
   ichGuideNote: '팔괘와 오행은 고전 주역의 상징 체계를 생활 속 선택과 분위기 전환에 활용하도록 풀어낸 참고 가이드입니다. 의료·진단 목적이 아닙니다.',
   ichKShape: '상징', ichKNature: '자연', ichKSeason: '계절', ichKDir: '방향', ichKTrait: '성향', ichKTip: '한 줄 팁', ichKColor: '색', ichKBalance: '균형 팁',
+  ichKAction: '이 시기에 잘 맞는 행동', ichKTune: '조율(상극)이 필요할 때',
+  ichGlossTitle: '쉬운 주역 용어 풀이',
+  ichGlossHint: '본괘·지괘·변효 한눈에',
+  ichGlBen: '본괘(本卦)',
+  ichGlBenD: '동전을 던져 처음 나온 괘 — 지금 내 상황을 비추는 거울이에요.',
+  ichGlJi: '지괘(之卦)',
+  ichGlJiD: '변하는 선(변효)을 뒤집어 만든 두 번째 괘 — 앞으로 흘러갈 방향이에요.',
+  ichGlMove: '변효(變爻)',
+  ichGlMoveD: '합이 6(노음)이나 9(노양)으로 나와 뒤집히는 선 — 상황이 바뀌는 핵심 포인트예요.',
+  ichGlNum: '노음(6) · 소양(7) · 소음(8) · 노양(9)',
+  ichGlNumD: '동전 3개 합계(앞=3, 뒤=2)예요. 6과 9는 끝까지 차서 다음 모습으로 바뀌는 강한 기운, 7과 8은 유지되는 안정 기운이에요.',
+  ichGlTrigram: '상괘 · 하괘',
+  ichGlTrigramD: '6개 선을 위 3개(바깥·환경)와 아래 3개(안쪽·마음)로 나눈 조각이에요.',
+  ichGlCode: '이진 코드 (하효→상효)',
+  ichGlCodeD: '끊어진 선(음)=0, 이어진 선(양)=1로 맨 아래부터 적은 숫자 암호예요.',
+  ichGlossNote: '결과 카드에서 본괘·지괘·변효 배지가 보이면 이 뜻 그대로 읽으면 돼요.',
+  ichRhythmTitle: '오행 5단계 변화 리듬 (생장·중재·통일)',
+  ichRhythmLead: '목·화·토·금·수가 돌고 도는 다섯 단계를 ‘분열·확장 → 중재·전환 → 수렴·통일’ 세 박자로 나누어 보세요.',
+  ichWuxChipsAria: '오행 흐름 보기',
+  ichWuxAll: '전체 보기',
+  ichWuxSaeng: '상생 · 밀어 줌',
+  ichWuxGeuk: '상극 · 조율함',
+  ichWuxInsightTitle: '상극(相克)은 나쁜 게 아니라 방향을 바로잡는 조율이에요',
+  ichWuxInsight: '서로 밀어 주기만 하면 과열되니, 눌러 주고 식혀 주며 균형을 맞춥니다. 어려운 일이 와도 ‘기운이 식어 방향을 다시 잡는 때’로 읽어 보세요.',
+  ichWuxHintAll: '오행을 눌러 보세요. 바깥 실선은 서로 살려 주는 상생, 안쪽 점선은 균형을 잡아 주는 상극이에요.',
+  ichWuxHintSaeng: '상생(相生) — 수→목→화→토→금→수. 하나가 다음을 자라게 하는 ‘밀어 주는’ 흐름이에요.',
+  ichWuxHintGeuk: '상극(相克) — 목→토→수→화→금→목. 한쪽이 지나치지 않게 눌러 주고 식히는 ‘조율하는’ 흐름이에요.',
+  ichWuxTunerTpl: '조율해 주는 기운 · {el}',
+  ichWuxCenter1: '오행',
+  ichWuxCenter2: '리듬',
+  ichWuxNodeAriaTpl: '{name} {hanja} — 눌러서 설명 보기',
+  ichWuxSvgAria: '오행 순환 도식. 바깥 실선 화살표는 상생(수→목→화→토→금→수), 안쪽 점선 화살표는 상극(목→토→수→화→금→목)을 나타냅니다.',
   ichAllTitle: '64괘 전체 찾아보기',
   ichSearchPh: '번호·이름·한자 검색 (예: 15, 겸, 乾)',
   ichFilterAria: '상괘로 거르기',
@@ -3597,6 +3761,38 @@ en: {
   ichElemTitle: 'Five Elements in Daily Life',
   ichGuideNote: 'The trigrams and five elements here are a reference guide for using the classical symbols of the I Ching in everyday choices and changing the mood. Not for medical use or diagnosis.',
   ichKShape: 'Symbol', ichKNature: 'Nature', ichKSeason: 'Season', ichKDir: 'Direction', ichKTrait: 'Tendency', ichKTip: 'One-line tip', ichKColor: 'Color', ichKBalance: 'Balance tip',
+  ichKAction: 'Best action for this season', ichKTune: 'When you need tuning (overcoming)',
+  ichGlossTitle: 'Easy I Ching Glossary',
+  ichGlossHint: 'In plain words',
+  ichGlBen: 'Primary hexagram (本卦)',
+  ichGlBenD: 'The hexagram you get first from the coin toss — a mirror of your situation right now.',
+  ichGlJi: 'Changed hexagram (之卦)',
+  ichGlJiD: 'The second hexagram made by flipping the changing lines — the direction things are heading.',
+  ichGlMove: 'Changing line (變爻)',
+  ichGlMoveD: 'A line whose total comes out 6 (old yin) or 9 (old yang) and flips over — the key turning point.',
+  ichGlNum: 'Old yin (6) · young yang (7) · young yin (8) · old yang (9)',
+  ichGlNumD: 'The sum of three coins (heads = 3, tails = 2). 6 and 9 are full to the brim and change into the next state; 7 and 8 stay steady.',
+  ichGlTrigram: 'Upper · lower trigram',
+  ichGlTrigramD: 'The six lines split into the top three (outside · surroundings) and the bottom three (inside · mind).',
+  ichGlCode: 'Binary code (line 1 → line 6)',
+  ichGlCodeD: 'Broken line (yin) = 0, solid line (yang) = 1, read from the bottom up as a number code.',
+  ichGlossNote: 'When you see the Primary · Changed · Changing line badges on your result, read them with these plain meanings.',
+  ichRhythmTitle: 'The Five-Element Rhythm: Grow · Balance · Unite',
+  ichRhythmLead: 'Wood, Fire, Earth, Metal and Water circle in five steps. Hear them as three beats: expand → balance → gather.',
+  ichWuxChipsAria: 'Choose which flow to highlight',
+  ichWuxAll: 'See both',
+  ichWuxSaeng: 'Generating · pushes',
+  ichWuxGeuk: 'Overcoming · tunes',
+  ichWuxInsightTitle: 'Overcoming (相克) is not bad — it is the tuning that corrects your direction',
+  ichWuxInsight: 'When everything only pushes forward, it overheats. A gentle press and cool-down restore balance — so read a hard moment as the energy settling and resetting your course.',
+  ichWuxHintAll: 'Tap an element. Solid outer arrows show Generating, the flow that feeds the next; dotted inner arrows show Overcoming, the flow that keeps things in tune.',
+  ichWuxHintSaeng: 'Generating (相生) — Water → Wood → Fire → Earth → Metal → Water. Each one grows the next: the “pushing” flow.',
+  ichWuxHintGeuk: 'Overcoming (相克) — Wood → Earth → Water → Fire → Metal → Wood. Each one keeps another from going too far: the “tuning” flow.',
+  ichWuxTunerTpl: 'Tuned by · {el}',
+  ichWuxCenter1: 'Five',
+  ichWuxCenter2: 'Rhythm',
+  ichWuxNodeAriaTpl: '{name} {hanja} — tap for a plain explanation',
+  ichWuxSvgAria: 'Five-element cycle diagram. Solid outer arrows show the generating cycle (Water → Wood → Fire → Earth → Metal → Water); dotted inner arrows show the overcoming cycle (Wood → Earth → Water → Fire → Metal → Wood).',
   ichAllTitle: 'Browse All 64 Hexagrams',
   ichSearchPh: 'Search number, name or Hanja (e.g. 15, Modesty, 乾)',
   ichFilterAria: 'Filter by upper trigram',
@@ -5510,16 +5706,42 @@ const ICH_TRIG = {
     tip: { ko: '앞장서기보다 돕고 품으며 함께 가세요.', en: 'Rather than leading, help, hold and walk together.' } }
 };
 const ICH_ELEMS = [
-  { key: 'wood', ko: '목', hanja: '木', en: 'Wood', color: { ko: '청록·초록', en: 'Teal, green' }, season: { ko: '봄', en: 'Spring' }, dir: { ko: '동', en: 'East' },
-    tip: { ko: '시작과 성장의 기운 — 새 계획을 세우고 배우는 데 시간을 쓰며, 공간에 초록빛 소품을 두어 보세요.', en: 'Energy of beginning and growth — make time for a new plan or learning, and add a touch of green to your space.' } },
-  { key: 'fire', ko: '화', hanja: '火', en: 'Fire', color: { ko: '붉은색·주황·자주', en: 'Red, orange, plum' }, season: { ko: '여름', en: 'Summer' }, dir: { ko: '남', en: 'South' },
-    tip: { ko: '표현과 열정의 기운 — 고마움을 자주 표현하고 사람을 만나는 약속을 잡아 보세요. 밝은 조명이 잘 어울립니다.', en: 'Energy of expression and warmth — say thanks often and make plans to meet people. Bright lighting suits you.' } },
-  { key: 'earth', ko: '토', hanja: '土', en: 'Earth', color: { ko: '노랑·황토·갈색', en: 'Yellow, ochre, brown' }, season: { ko: '환절기(계절의 끝)', en: 'Season turns' }, dir: { ko: '중앙(사방)', en: 'Center' },
-    tip: { ko: '중심과 중재의 기운 — 생활 리듬을 정돈하고 집과 책상을 정리해 안정감을 주세요.', en: 'Energy of center and mediation — settle your daily rhythm and tidy your home and desk for steadiness.' } },
-  { key: 'metal', ko: '금', hanja: '金', en: 'Metal', color: { ko: '흰색·은색·회색', en: 'White, silver, grey' }, season: { ko: '가을', en: 'Autumn' }, dir: { ko: '서', en: 'West' },
-    tip: { ko: '매듭과 결단의 기운 — 미뤄 둔 결정을 정리하고 필요 없는 물건을 덜어 내기 좋습니다.', en: 'Energy of finishing and deciding — wrap up postponed choices and let go of what you no longer need.' } },
-  { key: 'water', ko: '수', hanja: '水', en: 'Water', color: { ko: '검정·파랑·남색', en: 'Black, blue, navy' }, season: { ko: '겨울', en: 'Winter' }, dir: { ko: '북', en: 'North' },
-    tip: { ko: '지혜와 휴식의 기운 — 혼자 생각할 시간을 내고 잠들기 전 오늘을 조용히 돌아보세요.', en: 'Energy of wisdom and rest — take time to think alone and review the day quietly before sleep.' } }
+  { key: 'wood', ko: '목', hanja: '木', en: 'Wood', stage: 'grow', center: { ko: ['시작', '성장'], en: ['Start', 'Grow'] },
+    color: { ko: '청록·초록', en: 'Teal, green' }, season: { ko: '봄', en: 'Spring' }, dir: { ko: '동', en: 'East' },
+    metaphor: { ko: '새싹이 땅을 뚫고 위로 자라듯, 시작하고 뻗어 나가는 기운이에요.', en: 'Like a sprout pushing up through the soil — the energy of starting and reaching upward.' },
+    tip: { ko: '시작과 성장의 기운 — 새 계획을 세우고 배우는 데 시간을 쓰며, 공간에 초록빛 소품을 두어 보세요.', en: 'Energy of beginning and growth — make time for a new plan or learning, and add a touch of green to your space.' },
+    tune: { ko: '너무 앞만 보고 뻗을 때는 금(金)의 결단으로 가지를 쳐 내듯, 꼭 할 일을 골라 마무리하세요.', en: 'When you keep reaching ahead, borrow Metal’s pruning knife: pick what truly matters and finish it.' } },
+  { key: 'fire', ko: '화', hanja: '火', en: 'Fire', stage: 'grow', center: { ko: ['표현', '확장'], en: ['Glow', 'Rise'] },
+    color: { ko: '붉은색·주황·자주', en: 'Red, orange, plum' }, season: { ko: '여름', en: 'Summer' }, dir: { ko: '남', en: 'South' },
+    metaphor: { ko: '모닥불처럼 열과 빛을 바깥으로 뻗는 확장기예요. 기운이 밖으로 퍼지고 표현이 활발해져요.', en: 'Like a campfire giving off heat and light — an expanding season when energy flows outward and expression comes easily.' },
+    tip: { ko: '표현과 열정의 기운 — 고마움을 자주 표현하고 사람을 만나는 약속을 잡아 보세요. 밝은 조명이 잘 어울립니다.', en: 'Energy of expression and warmth — say thanks often and make plans to meet people. Bright lighting suits you.' },
+    tune: { ko: '너무 뜨거워지면 수(水)의 차분한 휴식과 냉정함으로 열을 식혀 방향을 다듬으세요.', en: 'If things get too hot, cool down with Water’s rest and calm and refine your direction.' } },
+  { key: 'earth', ko: '토', hanja: '土', en: 'Earth', stage: 'turn', center: { ko: ['중재', '균형'], en: ['Center', 'Turn'] },
+    color: { ko: '노랑·황토·갈색', en: 'Yellow, ochre, brown' }, season: { ko: '환절기(계절의 끝)', en: 'Season turns' }, dir: { ko: '중앙(사방)', en: 'Center' },
+    metaphor: { ko: '계절이 바뀌는 환절기처럼, 뻗는 기운과 익히는 기운 사이에서 위아래를 이어 주고 균형을 맞추는 흙 같은 기운이에요.', en: 'Like the turning between seasons, Earth sits between growth and heat, linking what comes next and holding the balance.' },
+    tip: { ko: '중심과 중재의 기운 — 생활 리듬을 정돈하고 집과 책상을 정리해 안정감을 주세요.', en: 'Energy of center and mediation — settle your daily rhythm and tidy your home and desk for steadiness.' },
+    tune: { ko: '한곳에만 머물러 답답할 때는 목(木)의 새로운 시도로 흙을 갈아엎듯 변화를 시작하세요.', en: 'If you feel stuck in one place, borrow Wood’s fresh start to turn the soil and try something new.' } },
+  { key: 'metal', ko: '금', hanja: '金', en: 'Metal', stage: 'hold', center: { ko: ['결단', '수렴'], en: ['Decide', 'Gather'] },
+    color: { ko: '흰색·은색·회색', en: 'White, silver, grey' }, season: { ko: '가을', en: 'Autumn' }, dir: { ko: '서', en: 'West' },
+    metaphor: { ko: '가을에 열매를 거두고 필요 없는 가지를 쳐 내듯, 추스르고 매듭짓는 결단의 기운이에요.', en: 'Like harvest and pruning in autumn — the energy of gathering, cutting away what is extra and tying the knot.' },
+    tip: { ko: '매듭과 결단의 기운 — 미뤄 둔 결정을 정리하고 필요 없는 물건을 덜어 내기 좋습니다.', en: 'Energy of finishing and deciding — wrap up postponed choices and let go of what you no longer need.' },
+    tune: { ko: '너무 단단하고 차갑게 굳을 때는 화(火)의 온기와 열정으로 사람을 다정하게 대하세요.', en: 'If you turn too rigid or cold, borrow Fire’s warmth and enthusiasm to treat people gently.' } },
+  { key: 'water', ko: '수', hanja: '水', en: 'Water', stage: 'hold', center: { ko: ['저장', '휴식'], en: ['Rest', 'Store'] },
+    color: { ko: '검정·파랑·남색', en: 'Black, blue, navy' }, season: { ko: '겨울', en: 'Winter' }, dir: { ko: '북', en: 'North' },
+    metaphor: { ko: '겨울 물이 조용히 얼고 씨앗을 품듯, 생각을 가라앉히고 기운을 저장하는 휴식의 기운이에요.', en: 'Like winter water growing still and holding the seed — the energy of rest, settling thoughts and storing up strength.' },
+    tip: { ko: '지혜와 휴식의 기운 — 혼자 생각할 시간을 내고 잠들기 전 오늘을 조용히 돌아보세요.', en: 'Energy of wisdom and rest — take time to think alone and review the day quietly before sleep.' },
+    tune: { ko: '너무 움츠러들어 멈춰 있을 때는 토(土)의 단단한 중심과 규칙적인 생활로 흐름을 다시 잡으세요.', en: 'If you shrink and stall, borrow Earth’s steady center and daily routine to get moving again.' } }
+];
+/* 오행 순환: 시계 방향 = 상생(수→목→화→토→금→수) / 안쪽 별 = 상극(목→토→수→화→금→목) */
+const ICH_WUX_ORDER = ['water', 'wood', 'fire', 'earth', 'metal'];
+const ICH_WUX_GEUK = [['wood', 'earth'], ['earth', 'water'], ['water', 'fire'], ['fire', 'metal'], ['metal', 'wood']];
+const ICH_WUX_STAGES = [
+  { key: 'grow', ico: '🌱', ko: '분열·확장', en: 'Expand', tagKo: '목·화', tagEn: 'Wood · Fire',
+    subKo: '시작하고 넓히는 시기 · 봄·여름', subEn: 'A time to start and widen · spring, summer' },
+  { key: 'turn', ico: '⚖️', ko: '중재·전환', en: 'Balance', tagKo: '토', tagEn: 'Earth',
+    subKo: '과열을 식히고 방향을 바꾸는 균형점 · 환절기', subEn: 'The balance point that cools and turns direction · between seasons' },
+  { key: 'hold', ico: '🌾', ko: '수렴·통일', en: 'Gather', tagKo: '금·수', tagEn: 'Metal · Water',
+    subKo: '추스르고 씨앗을 저장하는 시기 · 가을·겨울', subEn: 'A time to tidy up and store the seed · autumn, winter' }
 ];
 
 let ichLines = [];        // cast lines (values 6..9), bottom → top
@@ -5531,6 +5753,8 @@ let ichFilter = 'all';
 let ichSearchQ = '';
 let ichDetailN = null;
 let ichGuideOpen = false;
+let ichWuxView = 'all';   // all | saeng | geuk
+let ichWuxSel = null;     // selected element key
 let ichClearConfirm = false;
 
 function ichHexName(h) { return LANG === 'ko' ? h.ko : h.en; }
@@ -5832,15 +6056,118 @@ function ichRenderGuide() {
       </dl>
     </div>`;
   }).join('');
-  el.innerHTML = ICH_ELEMS.map(e => `<div class="ich-trig-tile">
-      <div class="ich-trig-head"><span class="ich-elem-badge bg-el-${e.key}">${esc(LANG === 'ko' ? e.ko : e.en)} <small>${esc(e.hanja)}</small></span></div>
+  el.innerHTML = ICH_ELEMS.map(e => {
+    const st = ichStageOf(e.stage);
+    return `<article class="ich-trig-tile ich-el-card${ichWuxSel === e.key ? ' sel' : ''}" data-el="${e.key}">
+      <div class="ich-trig-head"><span class="ich-elem-badge bg-el-${e.key}">${esc(LANG === 'ko' ? e.ko : e.en)} <small>${esc(e.hanja)}</small></span><span class="ich-el-stage">${st.ico} ${esc(LANG === 'ko' ? st.ko : st.en)}</span></div>
+      <p class="ich-el-line">${esc(L(e.metaphor))}</p>
       <dl class="ich-trig-rows">
+        <dt>${esc(t('ichKAction'))}</dt><dd>${esc(L(e.tip))}</dd>
+        <dt>${esc(t('ichKTune'))}</dt><dd>${esc(L(e.tune))}</dd>
         <dt>${esc(t('ichKColor'))}</dt><dd>${esc(L(e.color))}</dd>
         <dt>${esc(t('ichKSeason'))}</dt><dd>${esc(L(e.season))}</dd>
         <dt>${esc(t('ichKDir'))}</dt><dd>${esc(L(e.dir))}</dd>
-        <dt>${esc(t('ichKBalance'))}</dt><dd>${esc(L(e.tip))}</dd>
       </dl>
+    </article>`;
+  }).join('');
+  ichRenderWux();
+}
+
+/* ---------- five-element rhythm (상생·상극 도식) ---------- */
+function ichElemByKey(k) { for (let i = 0; i < ICH_ELEMS.length; i++) if (ICH_ELEMS[i].key === k) return ICH_ELEMS[i]; return null; }
+function ichStageOf(k) { for (let i = 0; i < ICH_WUX_STAGES.length; i++) if (ICH_WUX_STAGES[i].key === k) return ICH_WUX_STAGES[i]; return ICH_WUX_STAGES[0]; }
+function ichWuxTuner(k) { for (let i = 0; i < ICH_WUX_GEUK.length; i++) if (ICH_WUX_GEUK[i][1] === k) return ICH_WUX_GEUK[i][0]; return null; }
+function ichWuxSvgHtml() {
+  const cx = 180, cy = 164, Rn = 104, r = 27, Ro = 143;
+  const pos = {};
+  ICH_WUX_ORDER.forEach((k, i) => {
+    const a = (-90 + i * 72) * Math.PI / 180;
+    pos[k] = { x: cx + Math.cos(a) * Rn, y: cy + Math.sin(a) * Rn, a: a };
+  });
+  const mk = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9.4 5 L1 9 Z" class="${cls}"/></marker>`;
+  let s = `<svg class="ich-wux-svg${ichWuxSel ? ' has-sel' : ''}" data-view="${ichWuxView}" viewBox="0 0 360 330" role="group" aria-label="${esc(t('ichWuxSvgAria'))}">`;
+  s += `<defs>${mk('wuxArrSaeng', 'wux-arr-saeng')}${mk('wuxArrGeuk', 'wux-arr-geuk')}</defs>`;
+  const gap = 9 * Math.PI / 180;
+  ICH_WUX_ORDER.forEach((k, i) => {
+    const k2 = ICH_WUX_ORDER[(i + 1) % 5];
+    const a1 = pos[k].a + gap, a2 = pos[k2].a - gap;
+    const x1 = cx + Math.cos(a1) * Ro, y1 = cy + Math.sin(a1) * Ro;
+    const x2 = cx + Math.cos(a2) * Ro, y2 = cy + Math.sin(a2) * Ro;
+    const rel = (ichWuxSel === k || ichWuxSel === k2) ? ' rel' : '';
+    s += `<path class="wux-arc${rel}" data-from="${k}" data-to="${k2}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${Ro} ${Ro} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#wuxArrSaeng)"/>`;
+  });
+  ICH_WUX_GEUK.forEach(pair => {
+    const p1 = pos[pair[0]], p2 = pos[pair[1]];
+    const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.sqrt(dx * dx + dy * dy);
+    const ux = dx / len, uy = dy / len, trim = r + 8;
+    const x1 = p1.x + ux * trim, y1 = p1.y + uy * trim, x2 = p2.x - ux * trim, y2 = p2.y - uy * trim;
+    const rel = (ichWuxSel === pair[0] || ichWuxSel === pair[1]) ? ' rel' : '';
+    s += `<path class="wux-star${rel}" data-from="${pair[0]}" data-to="${pair[1]}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#wuxArrGeuk)"/>`;
+  });
+  const selEl = ichWuxSel ? ichElemByKey(ichWuxSel) : null;
+  const cw = selEl ? (selEl.center[LANG] || selEl.center.ko) : [t('ichWuxCenter1'), t('ichWuxCenter2')];
+  s += `<circle class="wux-center-bg" cx="${cx}" cy="${cy}" r="31"/>`;
+  s += `<text class="wux-center-t1" x="${cx}" y="${cy - 2}">${esc(cw[0])}</text>`;
+  s += `<text class="wux-center-t2" x="${cx}" y="${cy + 16}">${esc(cw[1])}</text>`;
+  const nfs = LANG === 'ko' ? 19 : 14;
+  ICH_WUX_ORDER.forEach(k => {
+    const e = ichElemByKey(k), p = pos[k];
+    const sel = ichWuxSel === k;
+    const nm = LANG === 'ko' ? e.ko : e.en;
+    const px = p.x.toFixed(1), py = p.y.toFixed(1);
+    s += `<g class="wux-node${sel ? ' sel' : ''}" data-el="${k}" role="button" tabindex="0" aria-pressed="${sel ? 'true' : 'false'}" aria-label="${esc(t('ichWuxNodeAriaTpl', { name: nm, hanja: e.hanja }))}">`
+      + `<circle class="wux-hit" cx="${px}" cy="${py}" r="34"/>`
+      + `<circle class="wux-halo" cx="${px}" cy="${py}" r="${r + 6}"/>`
+      + `<circle class="wux-node-bg" cx="${px}" cy="${py}" r="${r}"/>`
+      + `<text class="wux-node-ko" x="${px}" y="${(p.y - 2).toFixed(1)}" style="font-size:${nfs}px">${esc(LANG === 'ko' ? e.ko : e.en)}</text>`
+      + `<text class="wux-node-hanja" x="${px}" y="${(p.y + 14.5).toFixed(1)}">${esc(e.hanja)}</text>`
+      + `</g>`;
+  });
+  return s + '</svg>';
+}
+function ichWuxDetailHtml() {
+  const selEl = ichWuxSel ? ichElemByKey(ichWuxSel) : null;
+  if (!selEl) {
+    const key = ichWuxView === 'saeng' ? 'ichWuxHintSaeng' : (ichWuxView === 'geuk' ? 'ichWuxHintGeuk' : 'ichWuxHintAll');
+    return `<p class="ich-wux-d-hint">${esc(t(key))}</p>`;
+  }
+  const st = ichStageOf(selEl.stage);
+  const stName = LANG === 'ko' ? st.ko : st.en;
+  const tune = ichElemByKey(ichWuxTuner(selEl.key) || '');
+  const tuneTxt = tune ? (LANG === 'ko' ? `${tune.ko}(${tune.hanja})` : `${tune.en} (${tune.hanja})`) : '';
+  return `<div class="ich-wux-d-head"><span class="ich-elem-badge bg-el-${selEl.key}">${esc(LANG === 'ko' ? selEl.ko : selEl.en)} <small>${esc(selEl.hanja)}</small></span>`
+    + `<span class="ich-wux-d-stage">${st.ico} ${esc(stName)}</span>`
+    + (tune ? `<span class="ich-wux-d-tune-tag">${esc(t('ichWuxTunerTpl', { el: tuneTxt }))}</span>` : '')
+    + `</div>`
+    + `<p class="ich-wux-d-text">${esc(L(selEl.metaphor))}</p>`
+    + `<p class="ich-wux-d-tune"><b>${esc(t('ichKTune'))}</b> · ${esc(L(selEl.tune))}</p>`;
+}
+function ichRenderWux() {
+  const svgWrap = $('#ichWuxSvg'), detail = $('#ichWuxDetail'), badges = $('#ichRhythmBadges');
+  if (!svgWrap || !detail || !badges) return;
+  $$('#ichWuxChips .ich-wux-chip').forEach(b => {
+    const on = b.dataset.wuxView === ichWuxView;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  svgWrap.innerHTML = ichWuxSvgHtml();
+  detail.innerHTML = ichWuxDetailHtml();
+  badges.innerHTML = ICH_WUX_STAGES.map(st => `<div class="ich-rb ich-rb-${st.key}">
+      <span class="ich-rb-ico" aria-hidden="true">${st.ico}</span>
+      <span class="ich-rb-txt">
+        <span class="ich-rb-name">${esc(LANG === 'ko' ? st.ko : st.en)}<small>${esc(LANG === 'ko' ? st.tagKo : st.tagEn)}</small></span>
+        <span class="ich-rb-sub">${esc(LANG === 'ko' ? st.subKo : st.subEn)}</span>
+      </span>
     </div>`).join('');
+  $$('#ichElemList .ich-el-card').forEach(c => c.classList.toggle('sel', c.dataset.el === ichWuxSel));
+}
+function ichWuxPick(key, keepFocus) {
+  ichWuxSel = (ichWuxSel === key) ? null : key;
+  ichRenderWux();
+  if (keepFocus) {
+    const g = document.querySelector(`#ichWuxSvg .wux-node[data-el="${key}"]`);
+    if (g && g.focus) { try { g.focus(); } catch (e) {} }
+  }
 }
 
 /* ---------- browse all 64 ---------- */
@@ -5920,6 +6247,24 @@ function initIching() {
   $('#ichFlipBtn').addEventListener('click', ichFlipLine);
   $('#ichQuickBtn').addEventListener('click', ichQuickCast);
   $('#ichGuideToggle').addEventListener('click', () => { ichGuideOpen = !ichGuideOpen; renderIching(); });
+  $('#ichWuxChips').addEventListener('click', e => {
+    const b = e.target.closest('.ich-wux-chip[data-wux-view]');
+    if (!b) return;
+    ichWuxView = b.dataset.wuxView;
+    ichRenderWux();
+  });
+  $('#ichWuxSvg').addEventListener('click', e => {
+    const g = e.target.closest ? e.target.closest('.wux-node[data-el]') : null;
+    if (!g) return;
+    ichWuxPick(g.dataset.el, false);
+  });
+  $('#ichWuxSvg').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    const g = e.target.closest ? e.target.closest('.wux-node[data-el]') : null;
+    if (!g) return;
+    e.preventDefault();
+    ichWuxPick(g.dataset.el, true);
+  });
   $('#ichSearch').addEventListener('input', e => {
     ichSearchQ = e.target.value;
     const list = ichFilteredList();
