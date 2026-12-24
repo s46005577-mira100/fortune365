@@ -3488,7 +3488,8 @@ ko: {
   how4t: '택일', how4d: '목적을 고르면 그 달의 날짜마다 등급(◎대길 ○길 △평 ×흉)을 매깁니다. 이사는 음력 9·10·19·20·29·30일 ‘손 없는 날’을 함께 봅니다. 날짜를 누르면 일진·신살·조화·추천 시간대가 보입니다.',
   how5t: '관상 · 손금', how5d: '사진은 기기 안에서만 처리되며 외부로 전송되지 않습니다. 사진 위 안내선(삼정·오관 / 4대선)과 4가지 간편 선택, 사진의 밝기·대비·대칭 특징을 함께 분석해 리포트를 만듭니다.',
   how6t: 'MBTI', how6d: '12문항 빠른 검사 또는 16유형 직접 선택으로 내 유형을 정합니다. 결과는 강점·주의점·잘 맞는 유형과 함께, 내 사주 오행과 합쳐진 시너지 해설을 보여 드립니다.',
-  how7t: '데이터 보관', how7d: '모든 기록은 이 기기의 저장소에만 저장됩니다. 이 탭에서 JSON으로 백업·복원하거나 초기화할 수 있습니다.',
+  how7t: '주역 · 64괘', how7d: '날짜마다 자동으로 바뀌는 ‘오늘의 1괘’(이진 코드·상/하괘)를 먼저 보여 드립니다. 고민을 한 줄 적고 동전 세 개를 1효씩 6번 던지거나 한 번에 뽑으면 본괘·지괘와 일·성과, 사람·관계, 결정·선택, 마음·휴식 4영역 조언을 보여 드리고, 최근 기록은 최대 10건까지 보관합니다. 본괘·지괘·변효(變爻)·노음/소양/소음/노양 같은 용어는 ‘쉬운 주역 용어 풀이’에서 한 줄로 확인할 수 있고, ‘오행 5단계 변화 리듬’ 도식에서는 상생·상극 흐름을 바꿔 보거나 수·목·화·토·금 노드를 눌러 조율 팁을 볼 수 있습니다. ‘64괘 전체 찾아보기’에서는 번호·한글명·한자·영문명으로 검색하거나 상괘로 걸러 볼 수 있습니다. 고민 한 줄과 최근 괘 기록은 이 기기에만 저장되며 서버로 전송되지 않습니다. 주역 풀이는 참고와 성찰을 위한 안내이며, 의학적 진단이나 중요한 결정의 근거가 아닙니다.',
+  how8t: '데이터 보관', how8d: '모든 기록은 이 기기의 저장소에만 저장됩니다. 이 탭에서 JSON으로 백업·복원하거나 초기화할 수 있습니다.',
   disclaimerTitle: '면책 안내',
   disclaimerP1: '포춘365는 자기이해와 오락을 위한 도구입니다. 사주·성명학·택일·관상·손금·MBTI 풀이는 전통 해석과 심리 유형 이론에 기반한 참고 정보이며, 의료·법률·투자 등 중요한 결정의 근거가 될 수 없습니다.',
   disclaimerP2: '사진(관상·손금)은 기기 안에서만 분석되며 외부 서버로 전송되지 않습니다. 모든 기록은 이 기기의 저장소에만 보관되고, 초기화하거나 앱을 삭제하면 함께 지워집니다.',
@@ -3712,7 +3713,8 @@ en: {
   how4t: 'Auspicious Days', how4d: 'Pick a purpose and each date of the month gets a grade (◎ best, ○ good, △ even, × avoid). For moving it also uses the lunar “son-free days” (9, 10, 19, 20, 29, 30). Tap a date for its day pillar, stars, harmony and best hours.',
   how5t: 'Face · Palm', how5d: 'Photos are processed only on this device and never sent out. Guide lines (three zones / five features, or four major palm lines), four quick picks and photo features (brightness, contrast, symmetry) build the report.',
   how6t: 'MBTI', how6d: 'Use the 12-question test or pick one of 16 types directly. The result shows strengths, cautions and matches, plus a synergy reading combined with your Saju element.',
-  how7t: 'Your Data', how7d: 'All records stay in this device\'s storage. Export/restore a JSON backup or reset everything in this tab.',
+  how7t: 'I Ching · 64 Hexagrams', how7d: 'The Hexagram of the Day changes automatically with the date and shows its binary code, upper and lower trigrams and a short summary. Write a one-line question and toss three coins six times (one line at a time) or draw at once; you get the primary and changed hexagrams with advice on Work & Results, People & Relations, Decisions & Choices, and Mind & Rest, and up to 10 recent readings are kept. The glossary explains primary and changed hexagrams, changing lines (變爻) and old/young yin and yang in one line each; the Five-Element Rhythm diagram lets you switch between the Generating and Overcoming flows and tap the Water, Wood, Fire, Earth and Metal nodes for tuning tips. In 64 Hexagrams, search by number, Korean name, Chinese character or English name, or filter by upper trigram. Your question and recent readings are stored only on this device and never sent to a server. I Ching readings are for reference and reflection, not medical diagnosis or grounds for important decisions.',
+  how8t: 'Your Data', how8d: 'All records stay in this device\'s storage. Export/restore a JSON backup or reset everything in this tab.',
   disclaimerTitle: 'Disclaimer',
   disclaimerP1: 'Fortune365 is a tool for self-understanding and entertainment. Saju, name science, date selection, face/palm reading and MBTI results are reference material based on traditional interpretation and personality-type theory, and cannot be grounds for medical, legal or financial decisions.',
   disclaimerP2: 'Photos (face/palm) are analyzed only on this device and never sent to an external server. All records are kept only in this device\'s storage and are erased when you reset or delete the app.',
@@ -5588,7 +5590,7 @@ function renderGuide() {
   const eff = effectiveTheme();
   $$('#themeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.settheme === eff));
   const items = [];
-  for (let i = 1; i <= 7; i++) items.push(`<div class="how-item"><span class="how-num">${i}</span><div><div class="how-name">${esc(t('how' + i + 't'))}</div><p class="how-text">${esc(t('how' + i + 'd'))}</p></div></div>`);
+  for (let i = 1; i <= 8; i++) items.push(`<div class="how-item"><span class="how-num">${i}</span><div><div class="how-name">${esc(t('how' + i + 't'))}</div><p class="how-text">${esc(t('how' + i + 'd'))}</p></div></div>`);
   $('#howList').innerHTML = items.join('');
 }
 function f365AllKeys() {
