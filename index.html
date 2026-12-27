@@ -6657,6 +6657,8 @@ let storyActive = -1;
 let storyFollow = true;
 let storyPending = -1;
 let storyPendingTimer = 0;
+let storyAutoUntil = 0;
+let storyAutoTop = 0;
 
 function storyStepEls() {
   const sc = $('#storyScroll');
@@ -6698,6 +6700,8 @@ function storyScrollToStep(idx, smooth) {
   const max = Math.max(0, sc.scrollHeight - sc.clientHeight);
   const y = Math.max(0, Math.min(max, top));
   if (Math.abs(y - sc.scrollTop) < 2) return;
+  storyAutoTop = y;
+  storyAutoUntil = performance.now() + 1200;
   try { sc.scrollTo({ top: y, behavior: smooth === false ? 'auto' : 'smooth' }); }
   catch (e) { sc.scrollTop = y; }
 }
@@ -6805,7 +6809,16 @@ function initStory() {
       if (e.target && e.target.closest && e.target.closest('.sd-audio')) return;
       storyUserScrolled();
     }, { passive: true });
-    sc.addEventListener('pointerdown', (e) => { if (e.target === sc) storyUserScrolled(); });
+    // 스크롤바 드래그·키보드 등 스크롤바 이외 경로 — 우리 자동 스크롤이 아닌 스크롤 이벤트만 사용자 의도로 본다
+    sc.addEventListener('scroll', () => {
+      if (!dialog.open || performance.now() < storyAutoUntil) return;
+      const au = $('#storyAudio');
+      if (!au || au.paused || au.ended || !storyFollow) return;
+      if (Math.abs(sc.scrollTop - storyAutoTop) > 30) storyUserScrolled();
+    }, { passive: true });
+    sc.addEventListener('scrollend', () => {
+      if (Math.abs(sc.scrollTop - storyAutoTop) <= 30) storyAutoUntil = 0;
+    });
     sc.addEventListener('click', (e) => {
       const tEl = e.target;
       if (!tEl || !tEl.closest) return;
