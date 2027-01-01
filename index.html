@@ -1057,6 +1057,33 @@ html.story-open, html.story-open body{overflow:hidden;}
   .sd-cut .sd-cut-text{font-size:16.5px;line-height:1.85;}
   .sd-hero .sd-lead{font-size:16px;}
 }
+/* ============ MIRA365 CLASSIC · 고전의 한 문장 (에피쿠로스) ============ */
+.classic-card{position:relative;overflow:hidden;margin:0 0 12px;padding:20px 18px 18px;border:1px solid var(--gold-line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);}
+.classic-card::before{content:"";position:absolute;right:-46px;top:-58px;width:168px;height:168px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--gold-soft),rgba(255,255,255,0) 70%);}
+.cc-lead,.cc-body{position:relative;min-width:0;}
+.cc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cc-mark{flex:none;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Hahmlet','Pretendard',Georgia,serif;font-size:22px;font-weight:700;line-height:1;color:var(--gold-deep);background:var(--gold-soft);border:1px solid var(--gold-line);}
+.cc-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;line-height:1.4;color:var(--gold-deep);}
+.cc-quote{position:relative;margin:0;padding:0;border:0;background:none;}
+.cc-greek{margin:0;font-family:'Hahmlet','Pretendard',Georgia,serif;font-size:clamp(25px,4.4vw,33px);font-weight:700;letter-spacing:.015em;line-height:1.3;color:var(--ink);}
+.cc-roman{margin:1px 0 0;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.4;color:var(--muted);font-style:italic;}
+.cc-ko{margin:11px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:clamp(18px,2.5vw,21px);font-weight:900;letter-spacing:-.02em;line-height:1.55;color:var(--ink);}
+.cc-src{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:13px 0 0;}
+.cc-src b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;color:var(--gold-deep);}
+.cc-src span{font-size:13.5px;font-weight:600;line-height:1.45;color:var(--muted);}
+.cc-note{margin:12px 0 0;font-size:15px;font-weight:500;line-height:1.78;color:var(--ink);}
+.cc-origin{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;font-weight:600;line-height:1.65;color:var(--muted);}
+@media (min-width:760px){
+  .classic-card{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);column-gap:26px;align-items:start;padding:22px 22px 20px;}
+  .cc-body{border-left:1px solid var(--line);padding-left:24px;}
+  .cc-note{margin-top:0;}
+}
+@media (max-width:360px){
+  .classic-card{padding:17px 14px 16px;border-radius:20px;}
+  .cc-mark{width:38px;height:38px;font-size:20px;}
+  .cc-ko{font-size:17px;}
+  .cc-note{font-size:14.5px;line-height:1.72;}
+}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1239,6 +1266,26 @@ html.story-open, html.story-open body{overflow:hidden;}
         </span>
         <span class="se-go" aria-hidden="true"><span data-i18n="storyEntryGo">읽기</span> →</span>
       </button>
+
+      <!-- MIRA365 CLASSIC · 고전의 한 문장 — 에피쿠로스 -->
+      <section class="classic-card" id="classicCard" aria-labelledby="classicQuote">
+        <div class="cc-lead">
+          <div class="cc-head">
+            <span class="cc-mark" aria-hidden="true">λ</span>
+            <span class="cc-kicker" data-i18n="classicKicker">고전의 한 문장 · 고대 그리스</span>
+          </div>
+          <blockquote class="cc-quote">
+            <p class="cc-greek" lang="el">λάθε βιώσας</p>
+            <p class="cc-roman">Lathe biōsās</p>
+            <p class="cc-ko" id="classicQuote" data-i18n="classicQuote">남들 눈에 띄지 말고 조용히 숨어서 살아라</p>
+          </blockquote>
+          <p class="cc-src"><b data-i18n="classicAuthor">에피쿠로스 (Epicurus, BC 341~270)</b><span data-i18n="classicAuthorSub">고대 그리스 아테네 철학자 · ‘정원’ 학파</span></p>
+        </div>
+        <div class="cc-body">
+          <p class="cc-note" data-i18n="classicNote">세상을 완전히 등지라는 뜻은 아닙니다. ‘드러나지 않게 살아라’라는 원뜻대로, 남의 시선과 명예욕, 불필요한 경쟁에 휘둘리지 말고 가까운 사람과 작은 평온을 지키며 조용히 살아가라는 조언입니다. 크게 드러나지 않는 삶이 오히려 마음이 흔들리지 않는 가장 단단한 자리일 수 있습니다. 한 시기를 치열하게 마치고 새 출발을 준비하는 때에도, 속도를 조금 낮추고 나만의 리듬을 되찾는 데 잘 어울리는 문장입니다.</p>
+          <p class="cc-origin" data-i18n="classicOrigin">이 말은 에피쿠로스의 남은 저술이 아니라 플루타르코스 등의 후대 기록을 통해 전해졌고, 이후 고대 로마의 시인과 철학자들이 널리 인용했습니다.</p>
+        </div>
+      </section>
     </section>
 
     <!-- ================= NAMING ================= -->
@@ -3864,7 +3911,13 @@ ko: {
   storyCut5P1: '그 둘을 가르는 힘은 점술이 아니라, 평소 독서와 마음공부로 쌓아 둔 직관과 지혜입니다. 그래서 마지막으로, 이 한 문장을 남깁니다.',
   storyQuoteKicker: 'MIRA365 · 한 문장',
   storyQuote: '태어난 시간은 정해져 있지만, 그 시간을 지나 어떤 사람이 될지는 아직 아무도 쓰지 않았습니다.',
-  storyCredit: '이 글은 고전 『요범사훈』과 일반 심리학 개념(포러 효과)에서 영감을 받아 Mira365가 새로 쓴 짧은 에세이입니다. 낭독 음성은 한국어로 제공됩니다.'
+  storyCredit: '이 글은 고전 『요범사훈』과 일반 심리학 개념(포러 효과)에서 영감을 받아 Mira365가 새로 쓴 짧은 에세이입니다. 낭독 음성은 한국어로 제공됩니다.',
+  classicKicker: '고전의 한 문장 · 고대 그리스',
+  classicQuote: '남들 눈에 띄지 말고 조용히 숨어서 살아라',
+  classicAuthor: '에피쿠로스 (Epicurus, BC 341~270)',
+  classicAuthorSub: '고대 그리스 아테네 철학자 · ‘정원’ 학파',
+  classicNote: '세상을 완전히 등지라는 뜻은 아닙니다. ‘드러나지 않게 살아라’라는 원뜻대로, 남의 시선과 명예욕, 불필요한 경쟁에 휘둘리지 말고 가까운 사람과 작은 평온을 지키며 조용히 살아가라는 조언입니다. 크게 드러나지 않는 삶이 오히려 마음이 흔들리지 않는 가장 단단한 자리일 수 있습니다. 한 시기를 치열하게 마치고 새 출발을 준비하는 때에도, 속도를 조금 낮추고 나만의 리듬을 되찾는 데 잘 어울리는 문장입니다.',
+  classicOrigin: '이 말은 에피쿠로스의 남은 저술이 아니라 플루타르코스 등의 후대 기록을 통해 전해졌고, 이후 고대 로마의 시인과 철학자들이 널리 인용했습니다.'
 },
 en: {
   brandName: 'Fortune', outOf100: '/ 100',
@@ -4137,7 +4190,13 @@ en: {
   storyCut5P1: 'What tells the two apart is not divination, but the intuition and wisdom gathered through everyday reading and mind practice. So, one last sentence:',
   storyQuoteKicker: 'MIRA365 · ONE SENTENCE',
   storyQuote: 'The hour you were born is fixed, but what kind of person you become beyond that hour has not yet been written by anyone.',
-  storyCredit: 'A short essay newly written by Mira365, inspired by the classic Liaofan’s Four Lessons and the Forer effect in general psychology. The narration is in Korean.'
+  storyCredit: 'A short essay newly written by Mira365, inspired by the classic Liaofan’s Four Lessons and the Forer effect in general psychology. The narration is in Korean.',
+  classicKicker: 'A LINE FROM THE CLASSICS · ANCIENT GREECE',
+  classicQuote: 'Live unnoticed — do not draw the eyes of others, but live quietly and out of sight.',
+  classicAuthor: 'Epicurus (341–270 BC)',
+  classicAuthorSub: 'Ancient Greek philosopher of Athens · the Garden school',
+  classicNote: 'This is not a call to turn your back on the world. As its literal sense, “live without being seen,” suggests, it is advice to stop being swayed by other people’s eyes, ambition for honour, and needless competition — and to keep close company and small peace, living quietly. A life that does not stand out may be the steadiest place of all, where the mind is not easily shaken. It also sits well when one strenuous chapter has ended and a new start is being prepared: a sentence for slowing down a little and finding your own rhythm again.',
+  classicOrigin: 'The saying comes down to us not from Epicurus’s surviving writings but through later records such as Plutarch, and Roman poets and philosophers quoted it widely afterward.'
 }
 };
 
