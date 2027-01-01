@@ -686,9 +686,14 @@
     border-radius:24px;padding:16px 18px 16px;margin-bottom:12px;box-shadow:var(--shadow-hero);}
   .ich-hero::after{content:"";position:absolute;right:-56px;top:-70px;width:200px;height:200px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 68%);pointer-events:none;}
-  .ich-hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1;}
-  .ich-hero-kicker{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--gold-c);}
-  .ich-hero-date{font-size:13px;font-weight:700;color:rgba(255,251,243,.84);white-space:nowrap;}
+  .ich-hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;position:relative;z-index:1;}
+  .ich-hero-kicker{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--gold-c);white-space:nowrap;flex:none;}
+  .ich-hero-hint{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,251,243,.86);line-height:1.45;margin-right:auto;}
+  .ich-hero-date{font-size:13px;font-weight:700;color:rgba(255,251,243,.84);white-space:nowrap;flex:none;}
+  @media (max-width:560px){
+    .ich-hero-hint{order:1;flex-basis:100%;margin-right:0;}
+    .ich-hero-date{order:0;}
+  }
   .ich-hero-main{display:flex;align-items:center;gap:16px;margin-top:10px;position:relative;z-index:1;}
   .ich-hero-glyph{flex:none;width:110px;height:72px;color:#F6E4B8;}
   .ich-hero-glyph svg{display:block;width:100%;height:100%;}
@@ -1452,6 +1457,7 @@ html.story-open, html.story-open body{overflow:hidden;}
       <div class="ich-hero" id="ichToday">
         <div class="ich-hero-top">
           <span class="ich-hero-kicker" data-i18n="ichTodayKicker">오늘의 1괘</span>
+          <span class="ich-hero-hint" data-i18n="ichTodayHint">날짜마다 바뀌는 64괘 중 하나</span>
           <span class="ich-hero-date" id="ichTodayDate"></span>
         </div>
         <div class="ich-hero-main">
@@ -3843,6 +3849,7 @@ ko: {
   disclaimerP2: '사진(관상·손금)은 기기 안에서만 분석되며 외부 서버로 전송되지 않습니다. 모든 기록은 이 기기의 저장소에만 보관되고, 초기화하거나 앱을 삭제하면 함께 지워집니다.',
   tabIChing: '주역',
   ichTodayKicker: '오늘의 1괘',
+  ichTodayHint: '날짜마다 바뀌는 64괘 중 하나',
   ichCodeLabel: '이진 코드 (하효→상효)',
   ichTodayNumTpl: '제{n}괘 / 64',
   ichCastTitle: '고민 한 줄 · 동전 세 개',
@@ -4137,6 +4144,7 @@ en: {
   disclaimerP2: 'Photos (face/palm) are analyzed only on this device and never sent to an external server. All records are kept only in this device\'s storage and are erased when you reset or delete the app.',
   tabIChing: 'I Ching',
   ichTodayKicker: 'Hexagram of the Day',
+  ichTodayHint: 'One of 64, shifting daily',
   ichCodeLabel: 'Binary code (bottom → top)',
   ichTodayNumTpl: 'No. {n} / 64',
   ichCastTitle: 'One-line question · Three coins',
