@@ -348,7 +348,10 @@
   .rec-more{width:100%;margin-top:12px;min-height:44px;padding:0 12px;font-size:14.5px;white-space:normal;line-height:1.3;}
 
   /* Taeil */
-  .purpose-chips{margin-bottom:12px;}
+  .purpose-chips{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;min-width:0;}
+  .pg-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;}
+  .pg-row + .pg-row{padding-top:9px;border-top:1px dashed var(--line);}
+  .pg-label{flex:none;margin-right:2px;font-size:13.5px;font-weight:900;letter-spacing:.02em;color:var(--muted);white-space:nowrap;line-height:1.2;}
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;min-width:0;}
   .cal-nav{width:44px;height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:800;cursor:pointer;line-height:1;display:grid;place-items:center;flex:none;padding:0;
     transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out;}
@@ -1330,7 +1333,7 @@ html.story-open, html.story-open body{overflow:hidden;}
 
     <!-- ================= TAEIL ================= -->
     <section id="view-taeil" class="view hidden" role="tabpanel">
-      <div class="chip-row purpose-chips" id="purposeChips"></div>
+      <div class="purpose-chips" id="purposeChips"></div>
       <div class="taeil-main">
         <div class="card">
           <div class="cal-head">
@@ -2546,6 +2549,45 @@ function evalTaeil(date, purpose, saju) {
     if (ss === 3) score += 4;            // 지살
     if (rels.chung.length) score -= 5;
     if (tBranchElem === dm || (tBranchElem + 1) % 5 === dm) score += 4;
+  } else if (purpose === 'gathering') {
+    // 모임·약속 — 인연·대화·화합 계열
+    if (rels.yukhap.length) score += 5;
+    if (rels.samhap.length) score += 3;
+    if (ss === 11) score += 4;           // 화개살: 교류·영감
+    if (ss === 7 || ss === 8) score += 2; // 장성·반안: 신뢰
+    if (ss === 0 || ss === 1 || ss === 2) score -= 3;
+    if (rels.chung.length) score -= 4;
+    if (tStemElem === 1 || tBranchElem === 1 || tStemElem === 2 || tBranchElem === 2) score += 3; // 화(표현)·토(포용)
+  } else if (purpose === 'interview') {
+    // 면접·발표 — 명료함·표현·성사 계열
+    if (ss === 7) score += 5;            // 장성살: 주도력
+    if (ss === 11) score += 5;           // 화개살: 학문·표현
+    if (ss === 6) score -= 4;            // 망신살: 체면
+    if (ss === 0 || ss === 1 || ss === 2) score -= 3;
+    if (rels.chung.length) score -= 3;
+    if (isStemHap(tg.stem, saju.dayMaster.stem)) score += 3;
+    if (tStemElem === 1 || tBranchElem === 1) score += 4; // 화: 표현
+    if (tStemElem === 3 || tBranchElem === 3) score += 2; // 금: 명료
+  } else if (purpose === 'wellness') {
+    // 건강·관리 — 회복·균형·가벼운 몸 챙김
+    if (ss === 8 || ss === 11) score += 3; // 반안·화개: 안정·쉼
+    if (ss === 0 || ss === 1 || ss === 2 || ss === 10) score -= 4;
+    if (ss === 9) score -= 2;            // 역마: 과한 이동
+    if (rels.chung.length) score -= 4;
+    if (relStem === 'saengMe' || relBranch === 'saengMe') score += 3;
+    if (tStemElem === 2 || tBranchElem === 2) score += 3; // 토: 안정과 회복
+    if (tStemElem === 4 || tBranchElem === 4) score += 2; // 수: 수분·유연
+  } else if (purpose === 'freshstart') {
+    // 새 시작·정리 — 정돈·비움·새 리듬
+    if (sonDay) score += 5;              // 손 없는 날: 집을 비우고 정리
+    if (lunar && lunar.day === 1) score += 3; // 초하루: 새 달의 시작
+    if (ss === 3) score += 3;            // 지살: 변화
+    if (ss === 11) score += 3;           // 화개살: 학문·집중
+    if (ss === 7 || ss === 8) score += 2;
+    if (ss === 0 || ss === 1 || ss === 10) score -= 3;
+    if (rels.chung.length) score -= 3;
+    if (tStemElem === 0 || tBranchElem === 0) score += 4; // 목: 성장·시작
+    if (tStemElem === 3 || tBranchElem === 3) score += 3; // 금: 덜어냄·결단
   }
   score = clamp(Math.round(score + seed), 15, 99);
   const grade = score >= 82 ? 'daegil' : score >= 66 ? 'gil' : score >= 48 ? 'pyeong' : 'hyung';
@@ -2755,22 +2797,30 @@ const SINSAL_INFO = [
 
 /* ---------- 택일 목적 ---------- */
 const PURPOSES = [
-  { id: 'move', ko: '이사', en: 'Moving', koLong: '이사(손 없는 날)', enLong: 'Moving (Son-free day)',
+  { id: 'move', group: 'big', ko: '이사', en: 'Moving', koLong: '이사(손 없는 날)', enLong: 'Moving (Son-free day)',
     desc: { ko: '음력 9·10·19·20·29·30일은 귀신이 밖에 나가 집을 비운다는 ‘손 없는 날’입니다. 이사·수리·입주에 가장 좋은 날로 칩니다.', en: 'Lunar days 9, 10, 19, 20, 29 and 30 are the traditional "son-free days" — the best days for moving, repairs and housewarming.' } },
-  { id: 'business', ko: '개업·계약', en: 'Business', koLong: '개업·계약', enLong: 'Opening & Contracts',
+  { id: 'business', group: 'big', ko: '개업·계약', en: 'Business', koLong: '개업·계약', enLong: 'Opening & Contracts',
     desc: { ko: '장성살·반안살이 들고 재성·관성의 기운이 오는 날을 우선으로, 망신살·월살은 피했습니다.', en: 'Favors days with Jangseong/Banan stars and wealth or career energy; avoids Mangsin and Wolsal.' } },
-  { id: 'wedding', ko: '결혼·상견례', en: 'Wedding', koLong: '결혼·상견례', enLong: 'Wedding & Meeting',
+  { id: 'wedding', group: 'big', ko: '결혼·상견례', en: 'Wedding', koLong: '결혼·상견례', enLong: 'Wedding & Meeting',
     desc: { ko: '일진이 내 일지·년지와 육합·삼합을 이루고 충이 없는 날을 좋게 봤습니다.', en: 'Favors days whose branch combines with yours (six-harmony or trine) and clash-free days.' } },
-  { id: 'purchase', ko: '차량·큰 구매', en: 'Purchase', koLong: '차량·큰 구매', enLong: 'Vehicle & Big Purchase',
+  { id: 'purchase', group: 'big', ko: '차량·큰 구매', en: 'Purchase', koLong: '차량·큰 구매', enLong: 'Vehicle & Big Purchase',
     desc: { ko: '재물의 기운(재성)이 오고 내 년지와 충이 없는 날을 고릅니다. 손 없는 날은 덤입니다.', en: 'Favors days bringing wealth energy, without a clash against your birth-year branch.' } },
-  { id: 'travel', ko: '여행·출발', en: 'Travel', koLong: '여행·출발', enLong: 'Travel & Departure',
-    desc: { ko: '역마살·지살이 들고 이동에 유리한 기운이 오는 날을 좋게 봤습니다.', en: 'Favors days with the travel stars Yeokma/Jisal that favor movement.' } }
+  { id: 'travel', group: 'big', ko: '여행·출발', en: 'Travel', koLong: '여행·출발', enLong: 'Travel & Departure',
+    desc: { ko: '역마살·지살이 들고 이동에 유리한 기운이 오는 날을 좋게 봤습니다.', en: 'Favors days with the travel stars Yeokma/Jisal that favor movement.' } },
+  { id: 'gathering', group: 'daily', ko: '모임·약속', en: 'Gatherings', koLong: '모임·약속', enLong: 'Gatherings',
+    desc: { ko: '일진이 내 사주와 육합·삼합을 이루거나 화개살이 드는 등 인연·대화·화합에 기운이 실리는 날을 좋게 봤습니다.', en: 'Favors days whose branch forms six-harmony or a trine with your chart, or that bring the Hwagae star — warm energy for people, conversation and harmony.' } },
+  { id: 'interview', group: 'daily', ko: '면접·발표', en: 'Interviews & Talks', koLong: '면접·발표', enLong: 'Interviews & Talks',
+    desc: { ko: '장성살·화개살이 들고 표현의 기운(화)이 살아 있는 등 명료함과 성사에 힘이 실리는 날을 좋게 봤습니다.', en: 'Favors days with leadership or inspiration stars and a spark of expressive Fire energy — clarity and follow-through for interviews, talks and big asks.' } },
+  { id: 'wellness', group: 'daily', ko: '건강·관리', en: 'Health & Care', koLong: '건강·관리', enLong: 'Health & Care',
+    desc: { ko: '일진이 내 기운을 북돋고 반안살·화개살이 드는 등 회복과 균형에 힘이 실리는 날을 좋게 봤습니다. 병원 진료·응급 처치는 택일보다 일정과 전문의 판단을 우선하세요.', en: 'Favors days that feed your energy or bring stars of steadiness and rest — good for recovery and balance. For medical visits or emergencies, your schedule and your doctor’s judgment come before any date-picking.' } },
+  { id: 'freshstart', group: 'daily', ko: '새 시작·정리', en: 'Fresh Start & Tidy', koLong: '새 시작·정리', enLong: 'Fresh Start & Tidy',
+    desc: { ko: '손 없는 날·지살·화개살과 나무의 기운이 살아 있는 등 정돈·비움·새 리듬에 좋은 날을 봤습니다.', en: 'Favors son-free days, movement or study stars and fresh Wood energy — a gentle nudge for clearing, tidying and starting a new rhythm.' } }
 ];
 const GRADES_TAEIL = {
   daegil: { ko: '대길', en: 'Best', sym: '◎' },
   gil: { ko: '길', en: 'Good', sym: '○' },
-  pyeong: { ko: '평', en: 'Even', sym: '△' },
-  hyung: { ko: '흉', en: 'Avoid', sym: '×' }
+  pyeong: { ko: '보통', en: 'Fair', sym: '△' },
+  hyung: { ko: '피함', en: 'Skip', sym: '×' }
 };
 
 /* ---------- MBTI ---------- */
@@ -3712,6 +3762,21 @@ ko: {
   rsTravelGood: '이동에 유리한 기운이 들어 여행·출발에 좋습니다.',
   rsWeddingHap: '합이 들어 상견례·혼담에 부드러운 기운입니다.',
   rsWeddingAvoid: '월살·망신살이 들어 상견례·혼담은 신중히 보세요.',
+  rsGatherHap: '일진이 내 사주와 합을 이뤄 사람을 만나고 대화를 나누기에 부드러운 기운입니다.',
+  rsGatherHwagae: '화개살이 들어 교류와 영감이 살아나는 날입니다.',
+  rsGatherTrust: '안정을 주는 신살이 들어 서로 믿음을 나누기 좋은 날입니다.',
+  rsInterviewJang: '장성살이 들어 주도력과 자신감이 살아나는 날입니다.',
+  rsInterviewHwagae: '화개살이 들어 집중과 표현이 맑아지는 날입니다.',
+  rsInterviewHap: '천간합이 들어 말과 뜻이 잘 통하는 날입니다.',
+  rsInterviewFire: '표현의 기운(화)이 살아 있어 발표와 대화에 힘이 실립니다.',
+  rsWellnessCalm: '반안살·화개살이 들어 몸과 마음을 가만히 돌보기 좋은 날입니다.',
+  rsWellnessFeed: '일진의 기운이 내 기운을 북돋아 회복과 관리에 힘이 실립니다.',
+  rsWellnessEarth: '흙의 기운이 함께해 규칙적이고 안정된 관리에 좋습니다.',
+  rsFreshSon: '음력 {d}일 손 없는 날이라 집을 비우고 대청소·정리하기에 좋습니다.',
+  rsFreshFirst: '음력 초하루라 새 달의 리듬을 가볍게 시작하기 좋은 날입니다.',
+  rsFreshMove: '지살이 들어 자리와 흐름을 바꾸기 좋은 날입니다.',
+  rsFreshStudy: '화개살이 들어 공부와 정리에 마음이 잘 모아지는 날입니다.',
+  rsFreshWood: '나무의 기운(목)이 살아 있어 새로운 시작에 힘이 실립니다.',
   rsNoReason: '특별한 충돌 없이 무난한 날입니다.',
   topTpl: '{date}', topScoreTpl: '{score}점 · {grade}',
   taeilNoTop: '이 달에는 추천할 만한 날이 없습니다. 다음 달을 확인해 보세요.',
@@ -3768,7 +3833,7 @@ ko: {
   how1t: '오늘의 운세', how1d: '만세력(사주) 엔진이 생년월일시로 년·월·일·시주와 오행 분포를 계산하고, 오늘 일진과의 상생·상극·합·충을 따져 점수를 냅니다. 같은 날 같은 사주라면 점수는 언제나 같습니다.',
   how2t: '내 사주 팔자', how2d: '일간은 나를 대표하는 기운, 부족한 오행은 보완이 필요한 기운입니다. 오행 분포는 천간과 지지의 지장간까지 반영했습니다. 생년월일시는 홈 아래 ‘내 정보’에서 언제든 고칠 수 있습니다.',
   how3t: '작명 · 이름 풀이', how3d: '이름 풀이는 초성 발음오행의 상생·상극 흐름, 음양 배합, 81수리(원·형·이·정)를 봅니다. 추천 작명은 사주에서 부족한 오행을 채우고 발음오행·음양·81수리를 종합한 점수가 높은 이름 6개를 골라 드립니다. 추천 이름을 누르면 이름 뜻·오행 조화·81수리 요약이 열리고, ‘이름 풀이로 자세히 보기’로 전체 분석을 이어 볼 수 있습니다. 이름 스타일에서 ‘순우리말 한글 이름’을 고르면 한자 없이 순우리말 이름만 골라 주고, 카드에 순우리말 고유의 뜻과 오행 조화·81수리를 보여 드립니다.',
-  how4t: '택일', how4d: '목적을 고르면 그 달의 날짜마다 등급(◎대길 ○길 △평 ×흉)을 매깁니다. 이사는 음력 9·10·19·20·29·30일 ‘손 없는 날’을 함께 봅니다. 날짜를 누르면 일진·신살·조화·추천 시간대가 보입니다.',
+  how4t: '택일', how4d: '목적을 고르면 그 달의 날짜마다 등급(◎대길 ○길 △보통 ×피함)을 매깁니다. 이사는 음력 9·10·19·20·29·30일 ‘손 없는 날’을 함께 봅니다. 날짜를 누르면 일진·신살·조화·추천 시간대가 보입니다.',
   how5t: '관상 · 손금', how5d: '사진은 기기 안에서만 처리되며 외부로 전송되지 않습니다. 사진 위 안내선(삼정·오관 / 4대선)과 4가지 간편 선택, 사진의 밝기·대비·대칭 특징을 함께 분석해 리포트를 만듭니다.',
   how6t: 'MBTI', how6d: '12문항 빠른 검사 또는 16유형 직접 선택으로 내 유형을 정합니다. 결과는 강점·주의점·잘 맞는 유형과 함께, 내 사주 오행과 합쳐진 시너지 해설을 보여 드립니다.',
   how7t: '주역 · 64괘', how7d: '날짜마다 자동으로 바뀌는 ‘오늘의 1괘’(이진 코드·상/하괘)를 먼저 보여 드립니다. 고민을 한 줄 적고 동전 세 개를 1효씩 6번 던지거나 한 번에 뽑으면 본괘·지괘와 일·성과, 사람·관계, 결정·선택, 마음·휴식 4영역 조언을 보여 드리고, 최근 기록은 최대 10건까지 보관합니다. 본괘·지괘·변효(變爻)·노음/소양/소음/노양 같은 용어는 ‘쉬운 주역 용어 풀이’에서 한 줄로 확인할 수 있고, ‘오행 5단계 변화 리듬’ 도식에서는 상생·상극 흐름을 바꿔 보거나 수·목·화·토·금 노드를 눌러 조율 팁을 볼 수 있습니다. ‘64괘 전체 찾아보기’에서는 번호·한글명·한자·영문명으로 검색하거나 상괘로 걸러 볼 수 있습니다. 고민 한 줄과 최근 괘 기록은 이 기기에만 저장되며 서버로 전송되지 않습니다. 주역 풀이는 참고와 성찰을 위한 안내이며, 의학적 진단이나 중요한 결정의 근거가 아닙니다.',
@@ -3991,6 +4056,21 @@ en: {
   rsTravelGood: 'The energy favors movement — good for travel and departures.',
   rsWeddingHap: 'Harmony stars make this a gentle day for meetings and marriage talks.',
   rsWeddingAvoid: 'Dim and gossip stars suggest caution for meetings and marriage talks.',
+  rsGatherHap: 'Today\'s branch harmonizes with your chart — a gentle energy for meeting people and conversation.',
+  rsGatherHwagae: 'The Hwagae star brings lively exchange and inspiration.',
+  rsGatherTrust: 'A steadying star makes this a good day to share trust with others.',
+  rsInterviewJang: 'The Jangseong star lifts leadership and confidence.',
+  rsInterviewHwagae: 'The Hwagae star sharpens focus and expression.',
+  rsInterviewHap: 'A stem harmony helps your words land well.',
+  rsInterviewFire: 'Expressive Fire energy gives talks and conversations a lift.',
+  rsWellnessCalm: 'Stars of steadiness and rest favor quietly tending body and mind.',
+  rsWellnessFeed: 'Today\'s energy feeds yours — a good lift for recovery and care.',
+  rsWellnessEarth: 'Earth energy joins in — good for steady, regular care.',
+  rsFreshSon: 'Lunar day {d} is a son-free day — good for clearing out and tidying the house.',
+  rsFreshFirst: 'Lunar day 1 — a light, nice day to start a new month\'s rhythm.',
+  rsFreshMove: 'The Jisal star favors changing your space and flow.',
+  rsFreshStudy: 'The Hwagae star gathers your mind for study and tidying.',
+  rsFreshWood: 'Fresh Wood energy gives new beginnings a push.',
   rsNoReason: 'A plain day without particular clashes.',
   topTpl: '{date}', topScoreTpl: '{score} · {grade}',
   taeilNoTop: 'No standout days this month. Try the next month.',
@@ -4047,7 +4127,7 @@ en: {
   how1t: 'Today\'s Fortune', how1d: 'The saju engine computes your year, month, day and hour pillars and five-element distribution from your birth date and time, then weighs today\'s day pillar for generate/clash/harmony relations. The same chart on the same day always gives the same score.',
   how2t: 'My Four Pillars', how2d: 'The day master is the energy that represents you; the missing element is what needs balancing. Element scores include hidden stems. Edit your birth info anytime under “My Info” at the bottom of Home.',
   how3t: 'Naming', how3d: 'Name Reading checks the initial-consonant sound-element flow, yin-yang balance and the 81 numbers (Won, Hyeong, I, Jeong). Name Finder picks six names that fill the element your chart lacks, ranked by a combined score of sound-element flow, yin-yang balance and the 81 numbers. Tap a recommended name to open a short reading of its meaning, element harmony and 81 numbers, then use “See the full name reading” for the complete analysis. Under Name Style, choose Pure Korean to get native Korean names only, with each name’s own meaning, element harmony and 81 numbers.',
-  how4t: 'Auspicious Days', how4d: 'Pick a purpose and each date of the month gets a grade (◎ best, ○ good, △ even, × avoid). For moving it also uses the lunar “son-free days” (9, 10, 19, 20, 29, 30). Tap a date for its day pillar, stars, harmony and best hours.',
+  how4t: 'Auspicious Days', how4d: 'Pick a purpose and each date of the month gets a grade (◎ best, ○ good, △ fair, × skip). For moving it also uses the lunar “son-free days” (9, 10, 19, 20, 29, 30). Tap a date for its day pillar, stars, harmony and best hours.',
   how5t: 'Face · Palm', how5d: 'Photos are processed only on this device and never sent out. Guide lines (three zones / five features, or four major palm lines), four quick picks and photo features (brightness, contrast, symmetry) build the report.',
   how6t: 'MBTI', how6d: 'Use the 12-question test or pick one of 16 types directly. The result shows strengths, cautions and matches, plus a synergy reading combined with your Saju element.',
   how7t: 'I Ching · 64 Hexagrams', how7d: 'The Hexagram of the Day changes automatically with the date and shows its binary code, upper and lower trigrams and a short summary. Write a one-line question and toss three coins six times (one line at a time) or draw at once; you get the primary and changed hexagrams with advice on Work & Results, People & Relations, Decisions & Choices, and Mind & Rest, and up to 10 recent readings are kept. The glossary explains primary and changed hexagrams, changing lines (變爻) and old/young yin and yang in one line each; the Five-Element Rhythm diagram lets you switch between the Generating and Overcoming flows and tap the Water, Wood, Fire, Earth and Metal nodes for tuning tips. In 64 Hexagrams, search by number, Korean name, Chinese character or English name, or filter by upper trigram. Your question and recent readings are stored only on this device and never sent to a server. I Ching readings are for reference and reflection, not medical diagnosis or grounds for important decisions.',
@@ -5087,7 +5167,7 @@ let taeilSelected = ymd(new Date());
 function taeilReasonsHTML(ev, saju) {
   const out = [];
   const lun = ev.lunar;
-  if (ev.sonDay) out.push(t('rsSon', { d: lun.day }));
+  if (ev.sonDay) out.push(ev.purpose === 'freshstart' ? t('rsFreshSon', { d: lun.day }) : t('rsSon', { d: lun.day }));
   if (ev.purpose === 'wedding' && (ev.ss === 5 || ev.ss === 6 || ev.ss === 0)) out.push(t('rsWeddingAvoid'));
   if (ev.rels.chung.length) out.push(t('rsChung'));
   const dm = saju.dayMaster.elem;
@@ -5096,6 +5176,28 @@ function taeilReasonsHTML(ev, saju) {
   if (ev.purpose === 'business' && (ev.stemElem === wealthElem || ev.branchElem === wealthElem || ev.stemElem === careerElem || ev.branchElem === careerElem)) out.push(t('rsCareer'));
   if (ev.purpose === 'wedding' && (ev.rels.yukhap.length || ev.rels.samhap.length)) out.push(t('rsWeddingHap'));
   if (ev.purpose === 'travel' && (ev.ss === 9 || ev.ss === 3 || ev.branchElem === dm || (ev.branchElem + 1) % 5 === dm)) out.push(t('rsTravelGood'));
+  if (ev.purpose === 'gathering') {
+    if (ev.rels.yukhap.length || ev.rels.samhap.length) out.push(t('rsGatherHap'));
+    if (ev.ss === 11) out.push(t('rsGatherHwagae'));
+    if (ev.ss === 7 || ev.ss === 8) out.push(t('rsGatherTrust'));
+  }
+  if (ev.purpose === 'interview') {
+    if (ev.ss === 7) out.push(t('rsInterviewJang'));
+    if (ev.ss === 11) out.push(t('rsInterviewHwagae'));
+    if (F.isStemHap(ev.ganzhi.stem, saju.dayMaster.stem)) out.push(t('rsInterviewHap'));
+    if (ev.stemElem === 1 || ev.branchElem === 1) out.push(t('rsInterviewFire'));
+  }
+  if (ev.purpose === 'wellness') {
+    if (ev.ss === 8 || ev.ss === 11) out.push(t('rsWellnessCalm'));
+    if (ev.relStem === 'saengMe' || ev.relBranch === 'saengMe') out.push(t('rsWellnessFeed'));
+    if (ev.stemElem === 2 || ev.branchElem === 2) out.push(t('rsWellnessEarth'));
+  }
+  if (ev.purpose === 'freshstart') {
+    if (lun && lun.day === 1) out.push(t('rsFreshFirst'));
+    if (ev.ss === 3) out.push(t('rsFreshMove'));
+    if (ev.ss === 11) out.push(t('rsFreshStudy'));
+    if (ev.stemElem === 0 || ev.branchElem === 0) out.push(t('rsFreshWood'));
+  }
   if (!out.length) out.push(t('rsNoReason'));
   return out.map(x => `<li>${esc(x)}</li>`).join('');
 }
@@ -5161,8 +5263,15 @@ function renderTaeilSummary(pd, monthEvals, todayD) {
 }
 function renderTaeil(animate) {
   const saju = getSajuSafe();
-  $('#purposeChips').innerHTML = D.PURPOSES.map(p =>
-    `<button type="button" class="chip${p.id === taeilPurpose ? ' active' : ''}" data-purpose="${p.id}">${esc(LANG === 'ko' ? p.ko : p.en)}</button>`).join('');
+  if (!D.PURPOSES.some(p => p.id === taeilPurpose)) taeilPurpose = D.PURPOSES[0].id;
+  const pgLabels = { big: { ko: '큰일', en: 'Milestones' }, daily: { ko: '일상', en: 'Everyday' } };
+  $('#purposeChips').innerHTML = ['big', 'daily'].map(g => {
+    const items = D.PURPOSES.filter(p => (p.group || 'big') === g);
+    if (!items.length) return '';
+    const gl = L(pgLabels[g]);
+    return `<div class="pg-row" data-group="${g}" role="group" aria-label="${esc(gl)}"><span class="pg-label">${esc(gl)}</span>${items.map(p =>
+      `<button type="button" class="chip${p.id === taeilPurpose ? ' active' : ''}" data-purpose="${p.id}" aria-pressed="${p.id === taeilPurpose ? 'true' : 'false'}">${esc(LANG === 'ko' ? p.ko : p.en)}</button>`).join('')}</div>`;
+  }).join('');
   const pd = D.PURPOSES.find(p => p.id === taeilPurpose) || D.PURPOSES[0];
 
   const y = taeilYear, m = taeilMonth;
